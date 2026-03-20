@@ -1,0 +1,36 @@
+# Environment & Secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Generated Files
+voice_files/
+uploads/
+*.mp3
+*.wav
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

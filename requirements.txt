@@ -1,0 +1,65 @@
+# Core FastAPI and Web Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Database and ORM
+SQLAlchemy
+pyodbc
+pymysql
+
+# Environment Variables
+python-dotenv
+
+# PDF Processing
+pdfplumber
+pdfminer.six
+PyPDF2
+
+# DOCX Processing
+python-docx
+
+# OpenAI API
+openai
+
+# Date/Time Handling
+python-dateutil
+
+# Geolocation Services
+geopy
+
+# Data Validation
+pydantic
+pydantic-settings
+
+# HTTP Requests (if needed for external APIs)
+requests
+
+# JSON Processing
+orjson
+
+# Type Hints and Annotations
+typing-extensions
+
+# CORS Middleware (if frontend is on different domain)
+# Already included in FastAPI but explicitly listed
+starlette
+
+# Additional utilities
+six
+certifi
+charset-normalizer
+idna
+urllib3
+
+# Optional: For better async performance
+aiofiles
+
+# Email Templating
+Jinja2
+
+# WhatsApp + Voice Calls
+twilio
+
+# Background Scheduling
+apscheduler

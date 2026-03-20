@@ -1,0 +1,44 @@
+name: Deploy to Azure VM
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # allow manual trigger from GitHub
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Azure VM via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.AZURE_VM_IP }}
+          username: ${{ secrets.AZURE_VM_USER }}
+          key: ${{ secrets.AZURE_SSH_KEY }}
+          script: |
+            echo "=== Deploying i3ranker_backend ==="
+            
+            # Create project directory if it doesn't exist
+            sudo mkdir -p /opt/i3ranker
+            cd /opt/i3ranker
+            
+            # Clone or pull latest code
+            if [ -d ".git" ]; then
+              echo "Pulling latest changes..."
+              sudo git pull origin main
+            else
+              echo "Cloning repository..."
+              sudo git clone https://github.com/${{ github.repository }}.git .
+            fi
+            
+            # Build and restart containers
+            echo "Rebuilding Docker containers..."
+            sudo docker-compose down || true
+            sudo docker-compose up -d --build
+            
+            # Show running containers
+            echo "=== Deployment complete ==="
+            sudo docker ps
